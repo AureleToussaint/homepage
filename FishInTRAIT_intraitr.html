@@ -11,7 +11,7 @@
 
 
 
-<title>Rfishmorph — R Packages — Aurèle Toussaint</title>
+<title>intraitR — FishInTRAIT — Aurèle Toussaint</title>
 
 <script src="site_libs/header-attrs-2.31/header-attrs.js"></script>
 <script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
@@ -275,6 +275,9 @@ $(document).ready(function () {
   <a href="Rscripts.html">R scripts</a>
 </li>
 <li>
+  <a href="FishInTRAIT.html">FishInTRAIT</a>
+</li>
+<li>
   <a href="Rpackages.html">R packages</a>
 </li>
 <li>
@@ -459,7 +462,7 @@ $(document).ready(function () {
 <div id="pw-overlay">
   <div class="pw-box">
     <div class="pw-lock">🔒</div>
-    <h2>Rfishmorph</h2>
+    <h2>intraitR</h2>
     <p>This page is restricted.<br>Please enter the access password.</p>
     <div class="pw-row">
       <input type="password" id="pw-input" placeholder="Password…"
@@ -473,14 +476,14 @@ $(document).ready(function () {
 <!-- PAGE CONTENT -->
 <div id="pkg-content" style="display:none;">
 
-  <div class="back-link">← <a href="Rpackages.html">Back to R Packages</a></div>
+  <div class="back-link">← <a href="FishInTRAIT.html">Back to FishInTRAIT</a></div>
 
   <div class="pkg-hero">
-    <div class="hex" style="background:#c0392b;"><div>Rfishmorph<small>FISHMORPH db</small></div></div>
+    <div class="hex" style="background:#2980b9;"><div>intraitR<small>ITV toolkit</small></div></div>
     <div class="pkg-title">
-      <h1>Rfishmorph</h1>
-      <p class="tagline">Digitizing, storing, analysing and exploring the FISHMORPH database of freshwater fish morphology.</p>
-      <div class="badges"><span class="badge-pill blue"><span>version</span><span>0.13.1</span></span><span class="badge-pill grey"><span>R</span><span>≥ 4.1.0</span></span><span class="badge-pill grey"><span>license</span><span>GPL-3</span></span><span class="badge-pill grey"><span>depends</span><span>base R only</span></span></div>
+      <h1>intraitR</h1>
+      <p class="tagline">Morphological trait analysis toolkit for freshwater fish — from landmarks to intraspecific variability.</p>
+      <div class="badges"><span class="badge-pill blue"><span>version</span><span>1.35.0</span></span><span class="badge-pill grey"><span>R</span><span>≥ 4.1.0</span></span><span class="badge-pill grey"><span>license</span><span>GPL-3</span></span><span class="badge-pill grey"><span>depends</span><span>geomorph · Rfishmorph</span></span></div>
     </div>
   </div>
 
@@ -488,158 +491,140 @@ $(document).ready(function () {
     <div class="pkg-main">
 
       <h2>Overview</h2>
-      <p><code>Rfishmorph</code> collects the FISHMORPH routines originally developed inside
-      <a href="Rpackages_intraitr.html">intraitR</a> into a stand-alone package dedicated to the
-      <a href="https://doi.org/10.1111/geb.13395" target="_blank">FISHMORPH</a> morphological database of freshwater fishes
-      (Brosse <em>et al.</em> 2021). It reconstructs the 21 FISHMORPH landmarks, computes the 11 body segments and the
-      9 dimensionless morphological ratios, standardizes landmark geometry and enforces the FISHMORPH digitizing
-      conventions, projects specimens into the FISHMORPH functional trait space, and provides visualization and
-      quality-control tools to compare segment- and landmark-derived measurements. A guided workflow adds new species,
-      using <code>rfishbase</code> to validate taxonomy and build a global list of freshwater fishes.</p>
-      <p>Three Shiny applications cover the ends of the workflow: a <strong>guided digitizer</strong> that turns
-      specimen photographs into landmarks, an <strong>explorer of the global morphological space</strong> of freshwater
-      fishes, and a <strong>drainage-basin explorer</strong> that reads that space through a world map of basins, their
-      species composition and their functional-diversity indices.</p>
-
-      <h2>The FISHMORPH scheme</h2>
-      <table class="scheme-table">
-        <tr><td>21 landmarks</td><td>anatomical points digitized on a lateral photograph (+ scale bar)</td><td><code>fishmorph_schema()$landmark_labels</code></td></tr>
-        <tr><td>11 segments</td><td><code>Bl, Bd, Hd, Eh, Mo, PFi, PFl, Ed, Jl, CPd, CFd</code></td><td><code>fishmorph_segment_names()</code></td></tr>
-        <tr><td>9 ratios</td><td><code>BEl, VEp, REs, OGp, RMl, BLs, PFv, PFs, CPt</code></td><td><code>fishmorph_ratio_names()</code></td></tr>
-      </table>
-      <p>Ratios are dimensionless (each is a quotient of two segments of the same specimen), hence scale-invariant and
-      comparable across studies.</p>
-
-      <h2>Installation</h2>
-      <p>The core functions depend only on base R. Optional features use <code>ggplot2</code> (plots),
-      <code>rfishbase</code> (taxonomy / freshwater list), <code>readxl</code>/<code>writexl</code> (Excel I/O),
-      <code>shiny</code>/<code>jpeg</code>/<code>png</code> (digitizer), <code>DBI</code>/<code>duckdb</code>/<code>arrow</code>
-      (database and archives) and <code>sf</code>/<code>leaflet</code> (basin explorer).</p>
-<pre><code># install.packages("remotes")
-remotes::install_github("FunTraits/Rfishmorph")
-
-library(Rfishmorph)</code></pre>
-
-      <h2>Typical workflows</h2>
-      <h3>1. Measure a specimen</h3>
-<pre><code>lm  &lt;- read_landmarks_csv(
-  system.file("extdata", "example_landmarks.csv", package = "Rfishmorph"))
-seg &lt;- fishmorph_segments(lm, scale_cm = 1)   # 11 segments (cm)
-rat &lt;- fishmorph_ratios(seg)                  # 9 ratios
-plot_landmarks(lm, specimen = 1)              # points + segments</code></pre>
-
-      <h3>2. Functional trait space</h3>
-<pre><code>ref &lt;- load_fishmorph_reference()             # bundled 400-species sample
-ts  &lt;- fishmorph_trait_space(ref, groups = ref$Order)   # frozen PCA
-plot_trait_space(ts, style = "none", arrows = TRUE)
-
-proj &lt;- project_fishmorph(specimens, reference = ref)   # focal individuals
-plot(proj, style = "hull")                    # density heatmap + species hulls
-plot(proj, style = "spider", itv_reference = TRUE)</code></pre>
-
-      <h3>3. Quality control: segments vs landmarks</h3>
-<pre><code>cmp &lt;- compare_segments_landmarks(landmarks = lm, published = published_segments,
-                                  id_col = "Genus.species")
-summary(cmp)
-plot_segment_landmark_agreement(cmp, type = "scatter")
-
-check_infinite_ratios(rat)          # zero-denominator / outlier ratios
-check_geometry_conventions(lm)      # departure from the 5 digitizing rules</code></pre>
-
-      <h3>4. Add a new species</h3>
-<pre><code>validate_species_names(c("Salmo trutta", "Esox_lucius"))   # needs rfishbase
-rec  &lt;- new_fishmorph_species("Genus novus", segments = list(Bl = 10, Bd = 3.2, ...),
-                              family = "Cyprinidae", order = "Cypriniformes")
-ref2 &lt;- add_fishmorph_species(ref, rec)
-fw   &lt;- freshwater_fish_list()                              # global freshwater list</code></pre>
-
-      <h3>5. Digitize, store safely, explore</h3>
-      <p>Photographs stay on your machine: only their file name and pixel dimensions are ever recorded.</p>
-<pre><code>launch_fishmorph_digitizer(xlsx_path = "FISHMORPH_PUBLI_9556sp.xlsx",
-                           photo_dir = "Photos", operator = "AT", mode = "new")
-
-jdir &lt;- "landmark_journal"
-fm_journal_status(jdir)                       # what is in the journal?
-base &lt;- fishmorph_consolidate(jdir)           # wide table, one row per key
-qc   &lt;- fishmorph_journal_qc(jdir)            # never-verified points, gaps
-
-res  &lt;- fishmorph_build_db(jdir, db_path = "fishmorph.duckdb",
-                           export_dir = "exports")        # Parquet + CSV
-con  &lt;- fishmorph_db_connect("fishmorph.duckdb")
-DBI::dbGetQuery(con, "FROM v_ratios WHERE species = ?", params = list("Coilia.nasus"))
-
-launch_fishmorph_space()                      # global morphospace, 9 556 species
-launch_fishmorph_basins()                     # drainage-basin explorer</code></pre>
-
-      <h2>Data architecture</h2>
-      <div class="flow">
-        <div class="flow-box"><b>Photographs</b>local only</div>
-        <div class="flow-arrow">→</div>
-        <div class="flow-box"><b>Append-only journal</b>source of truth, one TSV per session</div>
-        <div class="flow-arrow">→</div>
-        <div class="flow-box"><b>DuckDB database</b>integrity constraints, views, SQL</div>
-        <div class="flow-arrow">→</div>
-        <div class="flow-box"><b>Parquet / CSV</b>citable archive</div>
-      </div>
-      <p>Digitizing never overwrites what is already written. The journal is the only durable layer; the database and
-      the workbook are derived artefacts that <code>fishmorph_build_db()</code> rebuilds from scratch in seconds. Each
-      point carries a <code>status</code> (<code>placed</code>, <code>seeded</code>, <code>derived</code>, <code>na</code>)
-      that a wide coordinate table cannot express — filter on it before any validation analysis.</p>
+      <p><code>intraitR</code> is a toolkit for the analysis of morphological traits in freshwater fish, from raw
+      two-dimensional landmark digitization to derived morphological ratios, shape space and functional trait
+      space. Building on the geometric-morphometric framework of
+      <a href="https://cran.r-project.org/package=geomorph" target="_blank">geomorph</a>, it adds fish-specific
+      conveniences for ecomorphological analyses: import of landmark data from <code>tpsDig</code> files or
+      generic spreadsheets, Generalised Procrustes Analysis, classical linear ratios of fish ecomorphology,
+      construction and visualisation of morphological and functional trait spaces, quantification of
+      <strong>intraspecific morphological variability (ITV)</strong>, and estimation of
+      <strong>measurement error</strong> from replicated digitization (Bailey &amp; Byrnes 1990; Fruciano 2016).</p>
+      <p>It also implements the 11-measurement / 9-ratio digitization protocol of the
+      <a href="https://doi.org/10.1111/geb.13395" target="_blank">FISHMORPH</a> database (Brosse <em>et al.</em> 2021),
+      whose database-level tools now live in the companion package <a href="FishInTRAIT_rfishmorph.html">Rfishmorph</a>.</p>
 
       <div class="callout">
-        <strong>Round-trip guarantee.</strong> <code>reconstruct_fishmorph_landmarks()</code> is the inverse of
-        <code>fishmorph_segments()</code>: the free placement parameters change only <em>where</em> landmarks sit, never
-        the segment <em>lengths</em>. <code>check_reconstruction_roundtrip()</code> verifies that
-        segments → landmarks → segments returns the input to machine precision.
+        <strong>Real reference data.</strong> The example data set is not simulated: an electrofishing survey of the
+        Saudrune (T-26, Adour-Garonne basin, France), seven species photographed in the field and digitized specimen
+        by specimen with the package's own predictor-assisted application, together with blind repeat digitizations for
+        the measurement-error tools (<code>load_t26_saudrune()</code>, <code>demo("pipeline_T26_saudrune")</code>).
       </div>
+
+      <h2>Installation</h2>
+      <p>The package is hosted on GitHub (not yet on CRAN). It requires <code>geomorph</code> (CRAN) and
+      <code>Rfishmorph</code> (installed automatically from GitHub via the <code>Remotes</code> field).</p>
+<pre><code># install.packages("remotes")
+install.packages("geomorph")
+remotes::install_github("FunTraits/intraitR")
+
+library(intraitR)</code></pre>
+      <div class="callout">
+        <strong>Students:</strong> the step-by-step procedure to digitize the photographs you received, send the
+        measurements back and analyse them is on the <a href="FishInTRAIT.html#students">FishInTRAIT page</a>.
+      </div>
+
+      <h2>Workflow</h2>
+      <ol class="steps">
+        <li><strong>Import</strong> landmark coordinates — <code>read_tps()</code> (tpsDig), <code>read_landmarks_csv()</code>
+          (long format), <code>read_landmarks_xlsx()</code> (wide spreadsheets, one X/Y column pair per landmark), or
+          digitize photographs directly with the Shiny app <code>digitize_landmarks()</code> (see below).</li>
+        <li><strong>Quality-control</strong> the configurations before alignment — impute a missing landmark
+          (<code>impute_landmarks()</code>), enforce a head-left / belly-down frame (<code>standardize_orientation()</code>),
+          audit and snap landmarks to the protocol's geometric conventions (<code>correct_landmarks()</code>,
+          <code>correct_geometry()</code>), screen outliers (<code>detect_outliers()</code>). Every correction is recorded
+          in an audit-trail attribute.</li>
+        <li><strong>Align</strong> with Generalised Procrustes Analysis — <code>gpa_fish()</code>; optional allometric
+          correction with <code>correct_allometry()</code>.</li>
+        <li><strong>Derive traits</strong> — inter-landmark distances (<code>linear_distances()</code>), ecomorphological
+          ratios (<code>morpho_ratios()</code>) or the FISHMORPH segments and ratios
+          (<code>fishmorph_segments()</code>, <code>fishmorph_ratios()</code>).</li>
+        <li><strong>Explore spaces</strong> — shape space (<code>shape_space()</code>) and functional trait space
+          (<code>trait_space()</code>, PCA/PCoA with <code>log10(x+1)</code> + scaling, missing-value strategies up to
+          <code>missForest</code>), with spider / hull / density displays; project specimens into the global FISHMORPH
+          morphospace (<code>project_fishmorph()</code>).</li>
+        <li><strong>Quantify variability and error</strong> — inter/intraspecific variance partitioning
+          (<code>itv_index()</code>), <code>intraspecific_variability()</code>, repeatability
+          (<code>measurement_error()</code>), landmark-level operator bias (<code>digitization_error()</code>),
+          and how ITV inflates functional richness (<code>bootstrap_functional_space()</code>,
+          <code>compare_functional_richness()</code>).</li>
+      </ol>
+
+<pre><code>fish          &lt;- load_t26_saudrune_landmarks()
+fish_imputed  &lt;- impute_landmarks(fish)
+fish_oriented &lt;- standardize_orientation(fish_imputed)
+fish_fixed    &lt;- correct_geometry(fish_oriented)
+
+segments &lt;- fishmorph_segments(fish_fixed)
+ratios   &lt;- fishmorph_ratios(segments)
+
+fts &lt;- trait_space(ratios, groups = fish$metadata$species,
+                   na_action = "omit", remove_outliers = TRUE)
+plot(fts)                        # spider / ellipse display per species
+
+itv &lt;- itv_index(ratios, species = fish$metadata$species)
+plot(itv)</code></pre>
+
+      <h2>Predictor-assisted digitization</h2>
+      <p><code>digitize_landmarks()</code> opens a bundled Shiny application: from a few calibration clicks, a trained
+      <em>ml-morph</em> model proposes the 19 FISHMORPH anatomical landmarks on each photograph, which the operator
+      reviews, corrects and exports. Every placement is written to an append-only journal, so a workbook can be rebuilt
+      after a crash (<code>consolidate_landmarks()</code>), and photographs are identified by content hash
+      (<code>photo_hash()</code>) rather than by file name.</p>
 
       <h2>Function reference</h2>
       <table class="fn-table">
         <tr><th>Family</th><th>Main functions</th></tr>
-        <tr><td>Scheme &amp; traits</td>
-            <td><code>fishmorph_schema()</code> <code>fishmorph_segments()</code> <code>fishmorph_ratios()</code>
-                <code>fishmorph_traits()</code> <code>fishmorph_landmarks()</code> <code>reconstruct_fishmorph_landmarks()</code></td></tr>
-        <tr><td>Geometry &amp; quality control</td>
-            <td><code>standardize_geometry()</code> <code>check_geometry_conventions()</code>
-                <code>correct_geometry_conventions()</code> <code>check_landmark_order()</code>
-                <code>check_infinite_ratios()</code> <code>impute_landmarks()</code> <code>impute_traits()</code>
-                <code>compare_segments_landmarks()</code> <code>agreement_metrics()</code></td></tr>
-        <tr><td>Trait space &amp; plots</td>
-            <td><code>fishmorph_trait_space()</code> <code>project_fishmorph()</code> <code>plot_trait_space()</code>
-                <code>plot_functional_space()</code> <code>plot_trait_distributions()</code>
-                <code>plot_segment_landmark_agreement()</code> <code>fishmorph_basin_indices()</code></td></tr>
-        <tr><td>Reference data &amp; phylogeny</td>
-            <td><code>load_fishmorph_reference()</code> <code>fishmorph_space_data()</code>
-                <code>load_fishmorph_phylogeny()</code> <code>load_fishmorph_phylo_axes()</code> <code>phylo_pcoa()</code></td></tr>
-        <tr><td>Taxonomy &amp; new species</td>
-            <td><code>validate_species_names()</code> <code>update_fishmorph_taxonomy()</code>
-                <code>freshwater_fish_list()</code> <code>fishmorph_fishbase_size()</code>
-                <code>new_fishmorph_species()</code> <code>add_fishmorph_species()</code></td></tr>
-        <tr><td>Journal &amp; database</td>
-            <td><code>fm_journal_open()</code> <code>fm_journal_append()</code> <code>fm_journal_status()</code>
-                <code>fishmorph_consolidate()</code> <code>fishmorph_journal_qc()</code>
-                <code>build_fishmorph_landmark_table()</code> <code>fishmorph_build_db()</code>
-                <code>fishmorph_db_connect()</code></td></tr>
-        <tr><td>Shiny applications</td>
-            <td><code>launch_fishmorph_digitizer()</code> <code>launch_fishmorph_reconstructor()</code>
-                <code>launch_fishmorph_space()</code> <code>launch_fishmorph_basins()</code>
-                <code>prepare_fishmorph_basins()</code></td></tr>
+        <tr><td>Landmark import &amp; digitization</td>
+            <td><code>read_tps()</code> <code>read_landmarks_csv()</code> <code>read_landmarks_xlsx()</code>
+                <code>read_mlmorph_landmarks()</code> <code>digitize_landmarks()</code> <code>consolidate_landmarks()</code>
+                <code>plot_landmarks()</code></td></tr>
+        <tr><td>Superimposition &amp; shape</td>
+            <td><code>impute_landmarks()</code> <code>standardize_orientation()</code> <code>correct_landmarks()</code>
+                <code>correct_geometry()</code> <code>gpa_fish()</code> <code>correct_allometry()</code>
+                <code>detect_outliers()</code></td></tr>
+        <tr><td>Morphometric traits &amp; ratios</td>
+            <td><code>linear_distances()</code> <code>morpho_ratios()</code> <code>fishmorph_segments()</code>
+                <code>fishmorph_ratios()</code> <code>plot_fishmorph_points()</code> <code>plot_fishmorph_density()</code></td></tr>
+        <tr><td>Functional &amp; shape space</td>
+            <td><code>trait_space()</code> <code>shape_space()</code> <code>project_fishmorph()</code>
+                <code>plotly_fishmorph()</code> <code>trait_disparity()</code> <code>tpd_dissimilarity()</code>
+                <code>bootstrap_functional_space()</code> <code>species_sensitivity()</code>
+                <code>compare_functional_richness()</code></td></tr>
+        <tr><td>Phylogenetic data &amp; ordination</td>
+            <td><code>load_fishmorph_phylogeny()</code> <code>load_fishmorph_phylo_axes()</code> <code>phylo_pcoa()</code></td></tr>
+        <tr><td>Intraspecific variability &amp; measurement error</td>
+            <td><code>itv_index()</code> <code>intraspecific_variability()</code> <code>itv_accumulation()</code>
+                <code>fd_accumulation()</code> <code>measurement_error()</code> <code>digitization_error()</code>
+                <code>operator_disagreement()</code> <code>summary_traits()</code></td></tr>
+        <tr><td>Example data</td>
+            <td><code>load_t26_saudrune()</code> <code>load_t26_saudrune_landmarks()</code>
+                <code>simulate_fish_landmarks()</code> <code>simulate_fishmorph_points()</code></td></tr>
       </table>
 
       <h2>Articles</h2>
       <ul>
-        <li><strong>Rfishmorph</strong> (vignette): the FISHMORPH scheme · from landmarks to traits · reconstruction and
-          the round-trip guarantee · the functional trait space · quality control · adding a new species.</li>
+        <li><strong>Get started with intraitR</strong> (vignette <code>intraitR-intro</code>): obtaining landmark data ·
+          Generalised Procrustes Analysis · linear distances and ratios · shape space · intraspecific morphological
+          variability · measurement error · allometry correction · the FISHMORPH protocol.</li>
+        <li><strong>Worked pipeline on field data</strong>: <code>demo("pipeline_T26_saudrune", package = "intraitR")</code>.</li>
       </ul>
 
       <h2>Citation</h2>
       <div class="cite-box">
-        Toussaint A. (2026). <em>Rfishmorph: Digitizing, Storing, Analysing and Exploring the FISHMORPH Database</em>.
-        R package version 0.13.1. <a href="https://github.com/FunTraits/Rfishmorph" target="_blank">https://github.com/FunTraits/Rfishmorph</a><br>
-        Please also cite the database: Brosse S., Charpin N., Su G., Toussaint A., Herrera-R G.A., Tedesco P.A. &amp;
-        Villéger S. (2021) FISHMORPH: A global database on morphological traits of freshwater fishes.
-        <em>Global Ecology and Biogeography</em> 30: 2330–2336. <a href="https://doi.org/10.1111/geb.13395" target="_blank">doi:10.1111/geb.13395</a>
+        Toussaint A. (2026). <em>intraitR: Morphological Trait Analysis Toolkit for Freshwater Fish</em>.
+        R package version 1.35.0. <a href="https://github.com/FunTraits/intraitR" target="_blank">https://github.com/FunTraits/intraitR</a>
       </div>
+<pre><code>citation("intraitR")</code></pre>
+
+      <h2>References</h2>
+      <ul>
+        <li>Adams D.C., Collyer M.L. &amp; Kaliontzopoulou A. (2024) geomorph: Software for geometric morphometric analyses. R package.</li>
+        <li>Bailey R.C. &amp; Byrnes J. (1990) A new, old method for assessing measurement error in both univariate and multivariate morphometric studies. <em>Systematic Zoology</em> 39: 124–130.</li>
+        <li>Brosse S., Charpin N., Su G., Toussaint A., Herrera-R G.A., Tedesco P.A. &amp; Villéger S. (2021) FISHMORPH: A global database on morphological traits of freshwater fishes. <em>Global Ecology and Biogeography</em> 30: 2330–2336.</li>
+        <li>Fruciano C. (2016) Measurement error in geometric morphometrics. <em>Development Genes and Evolution</em> 226: 139–158.</li>
+        <li>Villéger S., Miranda J.R., Hernández D.F. &amp; Mouillot D. (2010) Contrasting changes in taxonomic vs. functional diversity of tropical fish communities after habitat degradation. <em>Ecological Applications</em> 20: 1512–1522.</li>
+      </ul>
 
     </div>
 
@@ -647,18 +632,18 @@ launch_fishmorph_basins()                     # drainage-basin explorer</code></
       <div class="aside-block">
         <h4>Links</h4>
         <ul>
-          <li><i class="fa fa-github"></i> <a href="https://github.com/FunTraits/Rfishmorph" target="_blank">Source code (GitHub)</a></li>
-          <li><i class="fa fa-bug"></i> <a href="https://github.com/FunTraits/Rfishmorph/issues" target="_blank">Report a bug</a></li>
-          <li><i class="fa fa-book"></i> <a href="https://github.com/FunTraits/Rfishmorph#readme" target="_blank">README</a></li>
-          <li><i class="fa fa-database"></i> <a href="https://doi.org/10.1111/geb.13395" target="_blank">FISHMORPH database (Brosse et al. 2021)</a></li><li><i class="fa fa-cube"></i> <a href="Rpackages_intraitr.html">Companion: intraitR</a></li>
+          <li><i class="fa fa-github"></i> <a href="https://github.com/FunTraits/intraitR" target="_blank">Source code (GitHub)</a></li>
+          <li><i class="fa fa-bug"></i> <a href="https://github.com/FunTraits/intraitR/issues" target="_blank">Report a bug</a></li>
+          <li><i class="fa fa-book"></i> <a href="https://github.com/FunTraits/intraitR#readme" target="_blank">README</a></li>
+          <li><i class="fa fa-cube"></i> <a href="FishInTRAIT_rfishmorph.html">Companion: Rfishmorph</a></li>
         </ul>
       </div>
       <div class="aside-block">
         <h4>Version</h4>
         <ul>
-          <li><span class="meta">Current:</span> <b>0.13.1</b></li>
+          <li><span class="meta">Current:</span> <b>1.35.0 (2026-10-05)</b></li>
           <li><span class="meta">Requires:</span> R ≥ 4.1.0</li>
-          <li><span class="meta">Depends on:</span> base R (optional: ggplot2, rfishbase, shiny, duckdb, sf…)</li>
+          <li><span class="meta">Depends on:</span> geomorph, Rfishmorph</li>
         </ul>
       </div>
       <div class="aside-block">
@@ -676,7 +661,7 @@ launch_fishmorph_basins()                     # drainage-basin explorer</code></
           <span class="badge-pill"><span>R-CMD-check</span><span>GitHub Actions</span></span>
           <span class="badge-pill"><span>tests</span><span>testthat 3</span></span>
           <span class="badge-pill"><span>coverage</span><span>codecov</span></span>
-          <span class="badge-pill orange"><span>lifecycle</span><span>experimental</span></span>
+          <span class="badge-pill orange"><span>lifecycle</span><span>maturing</span></span>
         </div>
       </div>
     </aside>

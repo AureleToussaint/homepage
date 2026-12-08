@@ -1,6 +1,6 @@
 ---
 title: ""
-pagetitle: "intraitR — R Packages — Aurèle Toussaint"
+pagetitle: "intraitR — FishInTRAIT — Aurèle Toussaint"
 output:
   html_document:
     self_contained: false
@@ -164,7 +164,7 @@ output:
 <!-- PAGE CONTENT -->
 <div id="pkg-content" style="display:none;">
 
-  <div class="back-link">← <a href="Rpackages.html">Back to R Packages</a></div>
+  <div class="back-link">← <a href="FishInTRAIT.html">Back to FishInTRAIT</a></div>
 
   <div class="pkg-hero">
     <div class="hex" style="background:#2980b9;"><div>intraitR<small>ITV toolkit</small></div></div>
@@ -190,7 +190,7 @@ output:
       <strong>measurement error</strong> from replicated digitization (Bailey &amp; Byrnes 1990; Fruciano 2016).</p>
       <p>It also implements the 11-measurement / 9-ratio digitization protocol of the
       <a href="https://doi.org/10.1111/geb.13395" target="_blank">FISHMORPH</a> database (Brosse <em>et al.</em> 2021),
-      whose database-level tools now live in the companion package <a href="Rpackages_rfishmorph.html">Rfishmorph</a>.</p>
+      whose database-level tools now live in the companion package <a href="FishInTRAIT_rfishmorph.html">Rfishmorph</a>.</p>
 
       <div class="callout">
         <strong>Real reference data.</strong> The example data set is not simulated: an electrofishing survey of the
@@ -209,7 +209,7 @@ remotes::install_github("FunTraits/intraitR")
 library(intraitR)</code></pre>
       <div class="callout">
         <strong>Students:</strong> the step-by-step procedure to digitize the photographs you received, send the
-        measurements back and analyse them is on the <a href="Rpackages.html#students">R Packages page</a>.
+        measurements back and analyse them is on the <a href="FishInTRAIT.html#students">FishInTRAIT page</a>.
       </div>
 
       <h2>Workflow</h2>
@@ -323,7 +323,7 @@ plot(itv)</code></pre>
           <li><i class="fa fa-github"></i> <a href="https://github.com/FunTraits/intraitR" target="_blank">Source code (GitHub)</a></li>
           <li><i class="fa fa-bug"></i> <a href="https://github.com/FunTraits/intraitR/issues" target="_blank">Report a bug</a></li>
           <li><i class="fa fa-book"></i> <a href="https://github.com/FunTraits/intraitR#readme" target="_blank">README</a></li>
-          <li><i class="fa fa-cube"></i> <a href="Rpackages_rfishmorph.html">Companion: Rfishmorph</a></li>
+          <li><i class="fa fa-cube"></i> <a href="FishInTRAIT_rfishmorph.html">Companion: Rfishmorph</a></li>
         </ul>
       </div>
       <div class="aside-block">

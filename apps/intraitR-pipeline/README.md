@@ -117,7 +117,7 @@ shiny::runApp("intraitR-pipeline")
 ## Live at https://globaltrait.shinyapps.io/intraitR-pipeline/
 
 That is the URL the *Open the app* button of the site's R packages page points to
-(`Rpackages.Rmd`, card "Pipeline app", and the students' block above it).
+(`FishInTRAIT.Rmd`, card "Pipeline app", and the students' block above it).
 Redeploying with the same `appName` replaces it in place; the link does not change.
 
 ## Deploying (shinyapps.io, free tier is enough to start)
@@ -130,7 +130,7 @@ Redeploying with the same `appName` replaces it in place; the link does not chan
 3. `source("deploy.R")` — or `rsconnect::deployApp("intraitR-pipeline", appName = "intraitR-pipeline")`.
 4. The app is then at `https://<account>.shinyapps.io/intraitR-pipeline/` —
    here `globaltrait`. A different account or `appName` means a different URL, so
-   update the two links in `Rpackages.Rmd` (and the rendered `Rpackages.html`).
+   update the two links in `FishInTRAIT.Rmd` (and the rendered `FishInTRAIT.html`).
 
 Notes: the first launch loads the FISHMORPH reference (~9 000 species) when the
 FISHMORPH tab is used; the free tier (1 GB RAM, 25 active hours / month) copes

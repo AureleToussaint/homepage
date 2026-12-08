@@ -1,6 +1,6 @@
 ---
 title: ""
-pagetitle: "Rfishmorph — R Packages — Aurèle Toussaint"
+pagetitle: "Rfishmorph — FishInTRAIT — Aurèle Toussaint"
 output:
   html_document:
     self_contained: false
@@ -164,7 +164,7 @@ output:
 <!-- PAGE CONTENT -->
 <div id="pkg-content" style="display:none;">
 
-  <div class="back-link">← <a href="Rpackages.html">Back to R Packages</a></div>
+  <div class="back-link">← <a href="FishInTRAIT.html">Back to FishInTRAIT</a></div>
 
   <div class="pkg-hero">
     <div class="hex" style="background:#c0392b;"><div>Rfishmorph<small>FISHMORPH db</small></div></div>
@@ -180,7 +180,7 @@ output:
 
       <h2>Overview</h2>
       <p><code>Rfishmorph</code> collects the FISHMORPH routines originally developed inside
-      <a href="Rpackages_intraitr.html">intraitR</a> into a stand-alone package dedicated to the
+      <a href="FishInTRAIT_intraitr.html">intraitR</a> into a stand-alone package dedicated to the
       <a href="https://doi.org/10.1111/geb.13395" target="_blank">FISHMORPH</a> morphological database of freshwater fishes
       (Brosse <em>et al.</em> 2021). It reconstructs the 21 FISHMORPH landmarks, computes the 11 body segments and the
       9 dimensionless morphological ratios, standardizes landmark geometry and enforces the FISHMORPH digitizing
@@ -341,7 +341,7 @@ launch_fishmorph_basins()                     # drainage-basin explorer</code></
           <li><i class="fa fa-github"></i> <a href="https://github.com/FunTraits/Rfishmorph" target="_blank">Source code (GitHub)</a></li>
           <li><i class="fa fa-bug"></i> <a href="https://github.com/FunTraits/Rfishmorph/issues" target="_blank">Report a bug</a></li>
           <li><i class="fa fa-book"></i> <a href="https://github.com/FunTraits/Rfishmorph#readme" target="_blank">README</a></li>
-          <li><i class="fa fa-database"></i> <a href="https://doi.org/10.1111/geb.13395" target="_blank">FISHMORPH database (Brosse et al. 2021)</a></li><li><i class="fa fa-cube"></i> <a href="Rpackages_intraitr.html">Companion: intraitR</a></li>
+          <li><i class="fa fa-database"></i> <a href="https://doi.org/10.1111/geb.13395" target="_blank">FISHMORPH database (Brosse et al. 2021)</a></li><li><i class="fa fa-cube"></i> <a href="FishInTRAIT_intraitr.html">Companion: intraitR</a></li>
         </ul>
       </div>
       <div class="aside-block">
