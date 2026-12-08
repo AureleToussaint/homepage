@@ -9,6 +9,8 @@ navbar:
       href: index.html
     - text: "Projects"
       href: Projects.html
+    - text: "R packages"
+      href: Rpackages.html
     - text: "Teaching"
       href: Courses.html
     - text: "Data"
@@ -17,8 +19,6 @@ navbar:
       href: Rscripts.html
     - text: "FishInTRAIT"
       href: FishInTRAIT.html
-    - text: "R packages"
-      href: Rpackages.html
     - text: "My blog"
       href: my-blog/site
 
